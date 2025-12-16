@@ -1,40 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+Напишите маленькое приложение: контактная книжка, где можно создавать, редактирвоать, удалять, смотреть список, фильтровать.
 
-## Getting Started
+Технологии (все обязательные):
+- React
+- Nextjs (route pages)
+- TypeScript
+- для state выбирать redux|RTK|React useReducer - на ваш выбор
+- для форм React Hook Form, валидация на ваше выбор.
+- для HTML компонентов React Bootstrap
 
-First, run the development server:
+Структура state:
+state:{
+contactList: Array<{id:guid,type:ContactType, value: string, description: string}>
+}
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+типизация ContactType на ваш выбор.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Страницы:
+- /index
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+Весь механизим реализовать в одной странице. На ней должны:
+- кнопка "Добавить"
+- фильтр
+- список контактов
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+список контактов:
+- по умолчанию отображать список сначало новые
+- всегда группированном виде по типу
+- каждый из списка можно редактировать/удалить
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+фильтр:
+- по типу
+- сначало новые/старые
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+кнопка "Добавить"
+- При нажатии открывать Offсanvas|Modal
+- В открывшем комопоненте отображать форму
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Форма создание/редактирование
+- *тип - Form.Select
+- *контакт - Form.Control
+- описание - Form.Text
+- submit - Button - при нажати если валидно, необходимо сообщить Alert затем через несколько секунд закрыть офканвас/модалку
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Будет плюсом (не обязательно):
+- использовать atomic design
+- тесты (jest)
+- соблюдать принципы KISS, YAGNI, Single-responsibility

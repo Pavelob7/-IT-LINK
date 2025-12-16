@@ -1,10 +1,11 @@
 // src/entities/contact/model/types.ts
-export type ContactType = 'phone' | 'email' | 'telegram';
+export type ContactType = 'Телефон' | 'Почта' | 'Telegram';
+export const CONTACT_TYPES: ContactType[] = ['Телефон', 'Почта', 'Telegram'];
 
 export type Contact = {
     id: string;         // guid
     type: ContactType;
     value: string;      // контакт
     description: string;
-    createdAt: number;  // чтобы честно сортировать "новые/старые"
+    createdAt: number;  // дата создания для сортировки
 };

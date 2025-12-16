@@ -1,4 +1,4 @@
-// src/app/store.ts
+// src/core/store.ts
 import { configureStore } from '@reduxjs/toolkit';
 import { contactsReducer } from '@/features/contacts/contactsSlice';
 

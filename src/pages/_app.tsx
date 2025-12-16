@@ -2,7 +2,7 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import type { AppProps } from 'next/app';
 import { Provider } from 'react-redux';
-import { store } from '@/app/store';
+import { store } from '@/core/store/store';
 
 export default function App({ Component, pageProps }: AppProps) {
     return (
